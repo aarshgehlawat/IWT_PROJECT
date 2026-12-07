@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>XploreGo – Book Flights, Hotels, Buses and Trains in India</title>
+  <meta name="description" content="XploreGo lets you search and book flights, hotels, buses and trains across India in one place. College project demo.">
+  <meta name="theme-color" content="#083f49">
+
+  <!-- Social share preview -->
+  <meta property="og:title" content="XploreGo – Flights, Hotels, Buses and Trains">
+  <meta property="og:description" content="Pick a place. We'll handle the getting there.">
+  <meta property="og:image" content="images/hero.svg">
+  <meta property="og:type" content="website">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header" id="top">
+    <a class="logo" href="#top" aria-label="XploreGo home">
+      <span>Xplore<b>Go</b></span>
+    </a>
+
+    <!-- Mobile menu: a hidden checkbox + label opens/closes the nav (no JavaScript) -->
+    <input class="menu-check" type="checkbox" id="menu-check">
+    <label class="menu-toggle" for="menu-check" aria-label="Open or close menu">
+      <span></span><span></span><span></span>
+    </label>
+
+    <nav class="main-nav" id="main-nav" aria-label="Main">
+      <a href="#offers">Offers</a>
+      <a href="#destinations">Destinations</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+      <div class="header-actions">
+        <a class="btn btn-ghost" href="#">My Trips</a>
+        <a class="btn btn-solid" href="#">Login / Sign up</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- ================= HERO + SEARCH ================= -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <p class="eyebrow">Travel across India, sorted</p>
+          <h1 id="hero-title">Pick a place.<br>We'll handle the <span class="highlight">getting there.</span></h1>
+          <p class="lead">Book flights, hotels, buses and trains in one place, with the full price shown up front.</p>
+          <ul class="hero-stats" aria-label="XploreGo at a glance">
+            <li><strong>4</strong> ways to travel</li>
+            <li><strong>0</strong> hidden fees</li>
+            <li><strong>24×7</strong> support</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="search-card">
+        <!-- CSS-only tabs: hidden radio buttons, the labels act as the tabs -->
+        <input class="tab-radio" type="radio" name="tab" id="t-flights" checked>
+        <input class="tab-radio" type="radio" name="tab" id="t-hotels">
+        <input class="tab-radio" type="radio" name="tab" id="t-buses">
+        <input class="tab-radio" type="radio" name="tab" id="t-trains">
+
+        <div class="tabs">
+          <label for="t-flights">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>
+            Flights
+          </label>
+          <label for="t-hotels">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm12-6h-8v7H3V5H1v15h2v-3h18v3h2v-9a4 4 0 0 0-4-4z"/></svg>
+            Hotels
+          </label>
+          <label for="t-buses">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 16c0 .9.4 1.7 1 2.2V20a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-1h8v1a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-1.8c.6-.5 1-1.3 1-2.2V6c0-3.5-3.6-4-8-4S4 2.5 4 6zm3.5 1a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm9 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zM18 11H6V6h12z"/></svg>
+            Buses
+          </label>
+          <label for="t-trains">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2C8 2 4 2.5 4 6v9.5A3.5 3.5 0 0 0 7.5 19L6 20.5v.5h2.2l2-2h3.6l2 2H18v-.5L16.5 19a3.5 3.5 0 0 0 3.5-3.5V6c0-3.5-3.6-4-8-4zM7.5 17a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3.5-7H6V6h5zm2 0V6h5v4zm3.5 7a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg>
+            Trains
+          </label>
+        </div>
+
+        <!-- Flights -->
+        <form class="panel panel-flights" action="#" method="get">
+          <div class="trip-type" role="radiogroup" aria-label="Trip type">
+            <label><input type="radio" name="trip" value="oneway" id="trip-one"> One way</label>
+            <label><input type="radio" name="trip" value="round" id="trip-round" checked> Round trip</label>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="f-from">From</label>
+              <input id="f-from" name="from" type="text" list="airports" placeholder="Delhi (DEL)" autocomplete="off" required>
+            </div>
+            <div class="field">
+              <label for="f-to">To</label>
+              <input id="f-to" name="to" type="text" list="airports" placeholder="Goa (GOI)" autocomplete="off" required>
+            </div>
+            <div class="field">
+              <label for="f-dep">Departure</label>
+              <input id="f-dep" name="depart" type="date" required>
+            </div>
+            <div class="field" data-return>
+              <label for="f-ret">Return</label>
+              <input id="f-ret" name="return" type="date">
+            </div>
+            <div class="field">
+              <label for="f-trav">Travellers and class</label>
+              <select id="f-trav" name="travellers">
+                <option>1 Adult, Economy</option>
+                <option>2 Adults, Economy</option>
+                <option>1 Adult, Business</option>
+                <option>2 Adults + 1 Child, Economy</option>
+              </select>
+            </div>
+            <button class="btn btn-search" type="submit">Search flights</button>
+          </div>
+        </form>
+
+        <!-- Hotels -->
+        <form class="panel panel-hotels" action="#" method="get">
+          <div class="field-row">
+            <div class="field wide">
+              <label for="h-city">City or property</label>
+              <input id="h-city" name="city" type="text" list="cities" placeholder="Manali, Himachal Pradesh" autocomplete="off" required>
+            </div>
+            <div class="field">
+              <label for="h-in">Check-in</label>
+              <input id="h-in" name="checkin" type="date" required>
+            </div>
+            <div class="field">
+              <label for="h-out">Check-out</label>
+              <input id="h-out" name="checkout" type="date" required>
+            </div>
+            <div class="field">
+              <label for="h-guests">Rooms and guests</label>
+              <select id="h-guests" name="guests">
+                <option>1 Room, 2 Guests</option>
+                <option>1 Room, 1 Guest</option>
+                <option>2 Rooms, 4 Guests</option>
+              </select>
+            </div>
+            <button class="btn btn-search" type="submit">Search hotels</button>
+          </div>
+        </form>
+
+        <!-- Buses -->
+        <form class="panel panel-buses" action="#" method="get">
+          <div class="field-row">
+            <div class="field">
+              <label for="b-from">From</label>
+              <input id="b-from" name="from" type="text" list="cities" placeholder="Chandigarh" autocomplete="off" required>
+            </div>
+            <div class="field">
+              <label for="b-to">To</label>
+              <input id="b-to" name="to" type="text" list="cities" placeholder="Shimla" autocomplete="off" required>
+            </div>
+            <div class="field">
+              <label for="b-date">Travel date</label>
+              <input id="b-date" name="date" type="date" required>
+            </div>
+            <div class="field">
+              <label for="b-type">Bus type</label>
+              <select id="b-type" name="type">
+                <option>Any</option>
+                <option>AC Sleeper</option>
+                <option>AC Seater</option>
+                <option>Non-AC</option>
+              </select>
+            </div>
+            <button class="btn btn-search" type="submit">Search buses</button>
+          </div>
+        </form>
+
+        <!-- Trains -->
+        <form class="panel panel-trains" action="#" method="get">
+          <div class="field-row">
+            <div class="field">
+              <label for="t-from">From</label>
+              <input id="t-from" name="from" type="text" list="stations" placeholder="New Delhi (NDLS)" autocomplete="off" required>
+            </div>
+            <div class="field">
+              <label for="t-to">To</label>
+              <input id="t-to" name="to" type="text" list="stations" placeholder="Mumbai Central (MMCT)" autocomplete="off" required>
+            </div>
+            <div class="field">
+              <label for="t-date">Travel date</label>
+              <input id="t-date" name="date" type="date" required>
+            </div>
+            <div class="field">
+              <label for="t-class">Class</label>
+              <select id="t-class" name="class">
+                <option>All classes</option>
+                <option>Sleeper (SL)</option>
+                <option>AC 3 Tier (3A)</option>
+                <option>AC 2 Tier (2A)</option>
+                <option>AC 1st Class (1A)</option>
+              </select>
+            </div>
+            <button class="btn btn-search" type="submit">Search trains</button>
+          </div>
+        </form>
+
+        <!-- Autocomplete suggestions -->
+        <datalist id="airports">
+          <option value="Delhi (DEL)"><option value="Mumbai (BOM)"><option value="Bengaluru (BLR)">
+          <option value="Goa (GOI)"><option value="Chandigarh (IXC)"><option value="Jaipur (JAI)">
+          <option value="Kochi (COK)"><option value="Leh (IXL)"><option value="Port Blair (IXZ)">
+          <option value="Kolkata (CCU)"><option value="Chennai (MAA)"><option value="Hyderabad (HYD)">
+        </datalist>
+        <datalist id="cities">
+          <option value="Chandigarh"><option value="Shimla"><option value="Manali"><option value="Delhi">
+          <option value="Jaipur"><option value="Dehradun"><option value="Amritsar"><option value="Goa">
+        </datalist>
+        <datalist id="stations">
+          <option value="New Delhi (NDLS)"><option value="Mumbai Central (MMCT)"><option value="Chandigarh (CDG)">
+          <option value="Kalka (KLK)"><option value="Jaipur (JP)"><option value="Howrah (HWH)"><option value="Chennai Central (MAS)">
+        </datalist>
+      </div>
+    </section>
+
+    <!-- ================= OFFERS ================= -->
+    <section class="section" id="offers" aria-labelledby="offers-title">
+      <div class="section-head">
+        <p class="eyebrow">Deals</p>
+        <h2 id="offers-title">Offers for your next trip</h2>
+        <p>Use these codes at checkout. One tap selects the whole code.</p>
+      </div>
+      <div class="offer-grid">
+        <article class="offer offer-a reveal">
+          <span class="offer-tag">Flights</span>
+          <h3>Flat 12% off on flights</h3>
+          <p>On domestic bookings above ₹4,000.</p>
+          <span class="code" title="Select and copy this code">XGOFLY12</span>
+        </article>
+        <article class="offer offer-b reveal">
+          <span class="offer-tag">Hotels</span>
+          <h3>Up to 40% off on hotels</h3>
+          <p>Stay 2 nights or more in hill stations.</p>
+          <span class="code" title="Select and copy this code">XGOSTAY40</span>
+        </article>
+        <article class="offer offer-c reveal">
+          <span class="offer-tag">Buses</span>
+          <h3>₹150 off your first bus ticket</h3>
+          <p>New users only.</p>
+          <span class="code" title="Select and copy this code">XGOBUS150</span>
+        </article>
+        <article class="offer offer-d reveal">
+          <span class="offer-tag">Trains</span>
+          <h3>Zero cancellation fee on trains</h3>
+          <p>Cancel up to 24 hours before departure.</p>
+          <span class="code" title="Select and copy this code">XGOFREE</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= DESTINATIONS ================= -->
+    <section class="section section-tint" id="destinations" aria-labelledby="dest-title">
+      <div class="section-head">
+        <p class="eyebrow">Trending</p>
+        <h2 id="dest-title">Popular destinations</h2>
+        <p>Where travellers from India are heading this season.</p>
+      </div>
+
+      <!-- CSS-only filter: hidden radios, labels act as chips -->
+      <div class="filter-bar">
+        <input class="filter-radio" type="radio" name="dest-filter" id="f-all" checked>
+        <label class="chip" for="f-all">All</label>
+        <input class="filter-radio" type="radio" name="dest-filter" id="f-beach">
+        <label class="chip" for="f-beach">Beaches</label>
+        <input class="filter-radio" type="radio" name="dest-filter" id="f-mountain">
+        <label class="chip" for="f-mountain">Mountains</label>
+        <input class="filter-radio" type="radio" name="dest-filter" id="f-heritage">
+        <label class="chip" for="f-heritage">Heritage</label>
+      </div>
+
+      <div class="dest-grid">
+        <a class="dest dest-goa reveal" href="#" data-tags="beach">
+          <div class="dest-body">
+            <h3>Goa</h3>
+            <p>Beaches and cafés</p>
+            <span class="price">Flights from ₹3,499</span>
+          </div>
+        </a>
+        <a class="dest dest-manali reveal" href="#" data-tags="mountain">
+          <div class="dest-body">
+            <h3>Manali</h3>
+            <p>Snow and mountain roads</p>
+            <span class="price">Hotels from ₹1,299</span>
+          </div>
+        </a>
+        <a class="dest dest-jaipur reveal" href="#" data-tags="heritage">
+          <div class="dest-body">
+            <h3>Jaipur</h3>
+            <p>Forts and old bazaars</p>
+            <span class="price">Trains from ₹420</span>
+          </div>
+        </a>
+        <a class="dest dest-kerala reveal" href="#" data-tags="beach">
+          <div class="dest-body">
+            <h3>Kerala</h3>
+            <p>Backwaters and tea hills</p>
+            <span class="price">Flights from ₹4,199</span>
+          </div>
+        </a>
+        <a class="dest dest-leh reveal" href="#" data-tags="mountain">
+          <div class="dest-body">
+            <h3>Leh-Ladakh</h3>
+            <p>High passes and blue lakes</p>
+            <span class="price">Flights from ₹5,899</span>
+          </div>
+        </a>
+        <a class="dest dest-andaman reveal" href="#" data-tags="beach">
+          <div class="dest-body">
+            <h3>Andaman</h3>
+            <p>Clear water and coral</p>
+            <span class="price">Flights from ₹6,299</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ================= HOW IT WORKS ================= -->
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="section-head center">
+        <p class="eyebrow">Simple by design</p>
+        <h2 id="how-title">Book in three steps</h2>
+      </div>
+      <ol class="steps">
+        <li class="step reveal">
+          <span class="step-num">1</span>
+          <h3>Search</h3>
+          <p>Enter where and when. We show flights, hotels, buses and trains side by side.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step-num">2</span>
+          <h3>Compare</h3>
+          <p>Sort by price, time or rating. The fare shown already includes taxes.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step-num">3</span>
+          <h3>Go</h3>
+          <p>Pay with UPI, card or net banking and get your ticket on email and WhatsApp.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ================= WHY ================= -->
+    <section class="section section-tint" id="why" aria-labelledby="why-title">
+      <div class="section-head">
+        <p class="eyebrow">Our promise</p>
+        <h2 id="why-title">Why book with XploreGo</h2>
+      </div>
+      <div class="why-grid">
+        <div class="why reveal">
+          <div class="why-icon" aria-hidden="true">₹</div>
+          <h3>Clear prices</h3>
+          <p>The fare you see on the results page is the fare you pay. Taxes are included.</p>
+        </div>
+        <div class="why reveal">
+          <div class="why-icon" aria-hidden="true">↺</div>
+          <h3>Easy changes</h3>
+          <p>Reschedule or cancel from My Trips without calling anyone.</p>
+        </div>
+        <div class="why reveal">
+          <div class="why-icon" aria-hidden="true">☎</div>
+          <h3>Help any hour</h3>
+          <p>Chat with our support team day or night, including holidays.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="section-head center">
+        <p class="eyebrow">Questions</p>
+        <h2 id="faq-title">Frequently asked questions</h2>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>How do I apply an offer code?</summary>
+          <p>Copy the code from the Offers section and paste it in the “Promo code” box on the payment page. The discount shows before you pay.</p>
+        </details>
+        <details>
+          <summary>Can I cancel a booking?</summary>
+          <p>Yes. Open My Trips, pick the booking and choose Cancel. Refunds go back to the original payment method.</p>
+        </details>
+        <details>
+          <summary>Which payment methods are accepted?</summary>
+          <p>UPI, debit and credit cards, net banking and popular wallets.</p>
+        </details>
+        <details>
+          <summary>Is this a real booking site?</summary>
+          <p>No. XploreGo is a college project. No real tickets are sold and no payment is taken.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ================= NEWSLETTER ================= -->
+    <section class="newsletter" aria-labelledby="nl-title">
+      <h2 id="nl-title">Get deals before they sell out</h2>
+      <p>One email a week. Unsubscribe any time.</p>
+      <form action="#" method="get">
+        <label class="sr-only" for="nl-email">Email address</label>
+        <input id="nl-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+        <button class="btn btn-solid" type="submit">Subscribe</button>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer" id="contact">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="#top" aria-label="XploreGo home">
+          <span>Xplore<b>Go</b></span>
+        </a>
+        <p class="footer-note">Plan it. Book it. Go.</p>
+        <address>
+          <a href="mailto:support@xplorego.example">support@xplorego.example</a>
+          <a href="tel:+911800000000">1800 000 000 (toll free)</a>
+        </address>
+      </div>
+      <nav aria-label="Book">
+        <h3>Book</h3>
+        <a href="#">Flights</a>
+        <a href="#">Hotels</a>
+        <a href="#">Buses</a>
+        <a href="#">Trains</a>
+      </nav>
+      <nav aria-label="Company">
+        <h3>Company</h3>
+        <a href="#">About us</a>
+        <a href="#">Careers</a>
+        <a href="#">Blog</a>
+      </nav>
+      <nav aria-label="Support">
+        <h3>Support</h3>
+        <a href="#faq">Help centre</a>
+        <a href="#">Cancellation policy</a>
+        <a href="#">Privacy policy</a>
+      </nav>
+    </div>
+    <p class="copyright">© 2026 XploreGo. College project, not a real booking service.</p>
+  </footer>
+
+  <a class="to-top" href="#top" aria-label="Back to top">↑</a>
+
+</body>
+</html>
